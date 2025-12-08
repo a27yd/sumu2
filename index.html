@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمو النبلاء - للمقاولات العامة</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <!-- ==================== شريط التنقل ==================== -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="assets/images/logo/logo.png" alt="سمو النبلاء" class="logo-image" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="logo-fallback" style="display: none;">
+                <span class="material-icons">apartment</span>
+            </div>
+            <div class="logo-text">
+                <h1 data-ar="سمو النبلاء" data-en="Sumo Al-Nublaa">سمو النبلاء</h1>
+                <span data-ar="للمقاولات العامة" data-en="General Contracting">للمقاولات العامة</span>
+            </div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-item active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="#about" class="nav-item" data-ar="عن الشركة" data-en="About">عن الشركة</a>
+            <a href="#services" class="nav-item" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+            <a href="#projects" class="nav-item" data-ar="مشاريعنا" data-en="Projects">مشاريعنا</a>
+            <a href="#contact" class="nav-item" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+        </div>
+        <button class="lang-btn" onclick="toggleLanguage()" title="تغيير اللغة">
+            <span class="material-icons">language</span>
+            <span id="langText">EN</span>
+        </button>
+        <button class="lang-btn" onclick="toggleLanguage()" title="English / عربي">
+            <span class="material-icons">language</span>
+            <span id="langText">EN</span>
+        </button>
+        <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">
+            <span class="material-icons">menu</span>
+        </button>
+    </nav>
+
+    <!-- ==================== Hero Section ==================== -->
+    <section class="hero section" id="home">
+        <div class="hero-content">
+            <div class="badge">
+                <span class="dot"></span>
+                <span data-ar="شركة مقاولات عراقية رائدة" data-en="Leading Iraqi Construction Company">شركة مقاولات عراقية رائدة</span>
+            </div>
+            <div class="animated-title" id="animatedTitle">
+                <span class="word" style="--delay: 0" data-ar="شركة" data-en="Sumo">شركة</span>
+                <span class="word" style="--delay: 1" data-ar="سمو" data-en="Al-Nublaa">سمو</span>
+                <span class="word" style="--delay: 2" data-ar="النبلاء" data-en="Company">النبلاء</span>
+            </div>
+            <h2 class="subtitle" data-ar="للمقاولات العامة المحدودة" data-en="For General Contracting Ltd.">للمقاولات العامة المحدودة</h2>
+            <p class="tagline" data-ar="نبني أحلامكم بأيدٍ عراقية" data-en="Building your dreams with Iraqi hands">نبني أحلامكم بأيدٍ عراقية</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+                <a href="#projects" class="btn btn-secondary" data-ar="مشاريعنا" data-en="Our Projects">مشاريعنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== عن الشركة ==================== -->
+    <section class="about section" id="about">
+        <span class="section-label" data-ar="عن الشركة" data-en="About Us">عن الشركة</span>
+        <h2 class="section-title" data-ar="سمو النبلاء" data-en="Sumo Al-Nublaa">سمو النبلاء</h2>
+        <p class="about-text" data-ar="هي شركة متخصصة في تنفيذ وإدارة مشاريع البناء والتشييد. تتنوع هذه المشاريع بين المباني السكنية، والتجارية، والصناعية، والبنية التحتية مثل الطرق والجسور. تتولى مجموعة واسعة من المهام تشمل التخطيط، والتصميم، والهندسة، وإدارة المشروع، والتشييد، والصيانة." data-en="A company specialized in the implementation and management of construction projects. These projects range from residential, commercial, and industrial buildings to infrastructure such as roads and bridges. We undertake a wide range of tasks including planning, design, engineering, project management, construction, and maintenance.">
+            هي شركة متخصصة في تنفيذ وإدارة مشاريع البناء والتشييد. تتنوع هذه المشاريع بين المباني السكنية، والتجارية، والصناعية، والبنية التحتية مثل الطرق والجسور. تتولى مجموعة واسعة من المهام تشمل التخطيط، والتصميم، والهندسة، وإدارة المشروع، والتشييد، والصيانة.
+        </p>
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number" data-ar="١٥+" data-en="15+">١٥+</span>
+                <span class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-ar="٥٠+" data-en="50+">٥٠+</span>
+                <span class="stat-label" data-ar="مشروع منجز" data-en="Projects Done">مشروع منجز</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-ar="١٠٠+" data-en="100+">١٠٠+</span>
+                <span class="stat-label" data-ar="عميل راضي" data-en="Happy Clients">عميل راضي</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-ar="٢٠٠+" data-en="200+">٢٠٠+</span>
+                <span class="stat-label" data-ar="موظف متخصص" data-en="Employees">موظف متخصص</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== أهداف الشركة ==================== -->
+    <section class="goals section" id="goals">
+        <h2 class="section-title" data-ar="أهداف الشركة" data-en="Our Goals">أهداف الشركة</h2>
+        <p class="section-subtitle"></p>
+        <div class="goals-grid">
+            <div class="goal-card" style="--card-color: #4FC3F7">
+                <div class="goal-icon" style="background-color: rgba(79, 195, 247, 0.2)">
+                    <span class="material-icons" style="color: #4FC3F7">handshake</span>
+                </div>
+                <h3 data-ar="بناء علاقات قوية" data-en="Building Strong Relationships">بناء علاقات قوية</h3>
+                <p data-ar="بناء علاقات قوية مع العملاء والموردين" data-en="Building strong relationships with clients and suppliers">بناء علاقات قوية مع العملاء والموردين</p>
+            </div>
+            <div class="goal-card" style="--card-color: #D4A847">
+                <div class="goal-icon" style="background-color: rgba(212, 168, 71, 0.2)">
+                    <span class="material-icons" style="color: #D4A847">lightbulb</span>
+                </div>
+                <h3 data-ar="الابتكار والتطوير" data-en="Innovation & Development">الابتكار والتطوير</h3>
+                <p data-ar="الابتكار والتطوير المستمر في جميع المجالات" data-en="Continuous innovation and development in all areas">الابتكار والتطوير المستمر في جميع المجالات</p>
+            </div>
+            <div class="goal-card" style="--card-color: #81C784">
+                <div class="goal-icon" style="background-color: rgba(129, 199, 132, 0.2)">
+                    <span class="material-icons" style="color: #81C784">verified</span>
+                </div>
+                <h3 data-ar="خدمات عالية الجودة" data-en="High Quality Services">خدمات عالية الجودة</h3>
+                <p data-ar="تقديم خدمات عالية الجودة تفوق التوقعات" data-en="Providing high quality services that exceed expectations">تقديم خدمات عالية الجودة تفوق التوقعات</p>
+            </div>
+            <div class="goal-card" style="--card-color: #BA68C8">
+                <div class="goal-icon" style="background-color: rgba(186, 104, 200, 0.2)">
+                    <span class="material-icons" style="color: #BA68C8">people</span>
+                </div>
+                <h3 data-ar="التنمية المجتمعية" data-en="Community Development">التنمية المجتمعية</h3>
+                <p data-ar="المساهمة في التنمية المجتمعية" data-en="Contributing to community development">المساهمة في التنمية المجتمعية</p>
+            </div>
+            <div class="goal-card" style="--card-color: #E57373">
+                <div class="goal-icon" style="background-color: rgba(229, 115, 115, 0.2)">
+                    <span class="material-icons" style="color: #E57373">schedule</span>
+                </div>
+                <h3 data-ar="الالتزام بالمواعيد" data-en="Meeting Deadlines">الالتزام بالمواعيد</h3>
+                <p data-ar="الالتزام بالمواعيد الزمنية لإنجاز المشاريع" data-en="Commitment to project completion deadlines">الالتزام بالمواعيد الزمنية لإنجاز المشاريع</p>
+            </div>
+            <div class="goal-card" style="--card-color: #4DD0E1">
+                <div class="goal-icon" style="background-color: rgba(77, 208, 225, 0.2)">
+                    <span class="material-icons" style="color: #4DD0E1">trending_up</span>
+                </div>
+                <h3 data-ar="النمو والتوسع" data-en="Growth & Expansion">النمو والتوسع</h3>
+                <p data-ar="السعي للتوسع في السوق وزيادة الحصة السوقية" data-en="Seeking market expansion and increasing market share">السعي للتوسع في السوق وزيادة الحصة السوقية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الخدمات ==================== -->
+    <section class="services section" id="services">
+        <h2 class="section-title" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2>
+        <p class="section-subtitle"></p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">home_work</span>
+                </div>
+                <h3 data-ar="المباني السكنية" data-en="Residential Buildings">المباني السكنية</h3>
+                <p data-ar="بناء وتطوير المجمعات السكنية الحديثة" data-en="Building and developing modern residential complexes">بناء وتطوير المجمعات السكنية الحديثة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">store</span>
+                </div>
+                <h3 data-ar="المباني التجارية" data-en="Commercial Buildings">المباني التجارية</h3>
+                <p data-ar="إنشاء المراكز التجارية والمعارض" data-en="Construction of commercial centers and exhibitions">إنشاء المراكز التجارية والمعارض</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">factory</span>
+                </div>
+                <h3 data-ar="المباني الصناعية" data-en="Industrial Buildings">المباني الصناعية</h3>
+                <p data-ar="بناء المصانع والمنشآت الصناعية" data-en="Building factories and industrial facilities">بناء المصانع والمنشآت الصناعية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">route</span>
+                </div>
+                <h3 data-ar="الطرق والجسور" data-en="Roads & Bridges">الطرق والجسور</h3>
+                <p data-ar="تنفيذ مشاريع البنية التحتية" data-en="Implementation of infrastructure projects">تنفيذ مشاريع البنية التحتية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">water_drop</span>
+                </div>
+                <h3 data-ar="مشاريع المياه" data-en="Water Projects">مشاريع المياه</h3>
+                <p data-ar="محطات التنقية والضخ والتوزيع" data-en="Purification, pumping and distribution stations">محطات التنقية والضخ والتوزيع</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <span class="material-icons">build</span>
+                </div>
+                <h3 data-ar="الصيانة" data-en="Maintenance">الصيانة</h3>
+                <p data-ar="خدمات صيانة دورية وطارئة" data-en="Periodic and emergency maintenance services">خدمات صيانة دورية وطارئة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== المشاريع ==================== -->
+    <section class="projects section" id="projects">
+        <h2 class="section-title" data-ar="مشاريعنا" data-en="Our Projects">مشاريعنا</h2>
+        <p class="section-subtitle" data-ar="نفخر بإنجاز العديد من المشاريع المتميزة" data-en="We are proud of completing many distinguished projects">نفخر بإنجاز العديد من المشاريع المتميزة</p>
+        <div class="projects-grid">
+            <div class="project-card" onclick="openProject('water1')">
+                <div class="project-icon">
+                    <span class="material-icons">water_drop</span>
+                </div>
+                <h3 data-ar="مجمع ماء الحيدرية" data-en="Al-Haidariya Water Complex">مجمع ماء الحيدرية</h3>
+                <p data-ar="سعة ١٠٠٠م" data-en="Capacity 1000m">سعة ١٠٠٠م</p>
+            </div>
+            <div class="project-card" onclick="openProject('water2')">
+                <div class="project-icon">
+                    <span class="material-icons">waves</span>
+                </div>
+                <h3 data-ar="مجمع ماء العبير" data-en="Al-Abeer Water Complex">مجمع ماء العبير</h3>
+                <p data-ar="مشروع مائي" data-en="Water Project">مشروع مائي</p>
+            </div>
+            <div class="project-card" onclick="openProject('exhibition')">
+                <div class="project-icon">
+                    <span class="material-icons">museum</span>
+                </div>
+                <h3 data-ar="معرض النجف الدولي" data-en="Najaf International Exhibition">معرض النجف الدولي</h3>
+                <p data-ar="تصميم وتنفيذ" data-en="Design & Implementation">تصميم وتنفيذ</p>
+            </div>
+            <div class="project-card" onclick="openProject('yasser')">
+                <div class="project-icon">
+                    <span class="material-icons">apartment</span>
+                </div>
+                <h3 data-ar="مجمع الياسر السكني" data-en="Al-Yasser Residential Complex">مجمع الياسر السكني</h3>
+                <p data-ar="مجمع سكني نموذجي" data-en="Model Residential Complex">مجمع سكني نموذجي</p>
+            </div>
+            <div class="project-card" onclick="openProject('peace')">
+                <div class="project-icon">
+                    <span class="material-icons">home</span>
+                </div>
+                <h3 data-ar="مجمع قرية السلام" data-en="Peace Village Complex">مجمع قرية السلام</h3>
+                <p data-ar="مجمع سكني نموذجي" data-en="Model Residential Complex">مجمع سكني نموذجي</p>
+            </div>
+            <div class="project-card" onclick="openProject('alfdar')">
+                <div class="project-icon">
+                    <span class="material-icons">location_city</span>
+                </div>
+                <h3 data-ar="مجمع الألف دار" data-en="Al-Alf Dar Complex">مجمع الألف دار</h3>
+                <p data-ar="مجمع سكني متكامل" data-en="Integrated Residential Complex">مجمع سكني متكامل</p>
+            </div>
+            <div class="project-card" onclick="openProject('roads')">
+                <div class="project-icon">
+                    <span class="material-icons">add_road</span>
+                </div>
+                <h3 data-ar="طرق حي المكرمة" data-en="Al-Mukarama District Roads">طرق حي المكرمة</h3>
+                <p data-ar="بنية تحتية - النجف" data-en="Infrastructure - Najaf">بنية تحتية - النجف</p>
+            </div>
+            <div class="project-card" onclick="openProject('schools')">
+                <div class="project-icon">
+                    <span class="material-icons">school</span>
+                </div>
+                <h3 data-ar="مدارس بغداد" data-en="Baghdad Schools">مدارس بغداد</h3>
+                <p data-ar="إنشاء مدارس" data-en="School Construction">إنشاء مدارس</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== المشاريع المخططة ==================== -->
+    <section class="planned-projects section" id="stats">
+        <h2 class="section-title" data-ar="المشاريع المخططة" data-en="Planned Projects">المشاريع المخططة</h2>
+        <p class="section-subtitle" data-ar="نسبة إنجاز المشاريع المخطط لها" data-en="Completion rate of planned projects">نسبة إنجاز المشاريع المخطط لها</p>
+        <div class="progress-cards">
+            <div class="progress-card">
+                <div class="progress-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="45"/>
+                        <circle class="progress" cx="50" cy="50" r="45" style="stroke-dashoffset: 218"/>
+                    </svg>
+                    <span class="percentage" data-ar="٢٣٪" data-en="23%">٢٣٪</span>
+                </div>
+                <p data-ar="استثمار مجمع سكني في النجف" data-en="Residential complex investment in Najaf">استثمار مجمع سكني في النجف</p>
+            </div>
+            <div class="progress-card">
+                <div class="progress-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="45"/>
+                        <circle class="progress" cx="50" cy="50" r="45" style="stroke-dashoffset: 240"/>
+                    </svg>
+                    <span class="percentage" data-ar="١٥٪" data-en="15%">١٥٪</span>
+                </div>
+                <p data-ar="استثمار مجمع الحسام السكني" data-en="Al-Hussam residential complex investment">استثمار مجمع الحسام السكني</p>
+            </div>
+            <div class="progress-card">
+                <div class="progress-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="45"/>
+                        <circle class="progress" cx="50" cy="50" r="45" style="stroke-dashoffset: 184"/>
+                    </svg>
+                    <span class="percentage" data-ar="٣٥٪" data-en="35%">٣٥٪</span>
+                </div>
+                <p data-ar="استثمارات أخرى قيد التنفيذ" data-en="Other investments under implementation">استثمارات أخرى قيد التنفيذ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== تواصل معنا ==================== -->
+    <section class="contact section" id="contact">
+        <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+        <p class="section-subtitle" data-ar="نحن هنا لمساعدتك في مشروعك القادم" data-en="We are here to help you with your next project">نحن هنا لمساعدتك في مشروعك القادم</p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert(currentLang === 'ar' ? 'تم إرسال رسالتك بنجاح!' : 'Your message has been sent successfully!');">
+            <div class="input-group">
+                <input type="text" name="name" placeholder="الاسم الكامل" data-placeholder-ar="الاسم الكامل" data-placeholder-en="Full Name" required>
+                <span class="material-icons">person_outline</span>
+            </div>
+            <div class="input-group">
+                <input type="email" name="email" placeholder="البريد الإلكتروني" data-placeholder-ar="البريد الإلكتروني" data-placeholder-en="Email Address" required>
+                <span class="material-icons">email</span>
+            </div>
+            <div class="input-group">
+                <input type="tel" name="phone" placeholder="رقم الهاتف" data-placeholder-ar="رقم الهاتف" data-placeholder-en="Phone Number" required>
+                <span class="material-icons">phone</span>
+            </div>
+            <div class="input-group">
+                <textarea name="message" placeholder="رسالتك" data-placeholder-ar="رسالتك" data-placeholder-en="Your Message" rows="4" required></textarea>
+                <span class="material-icons">message</span>
+            </div>
+            <button type="submit" class="btn btn-primary" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <!-- ==================== Footer ==================== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <img src="assets/images/logo/logo.png" alt="سمو النبلاء" class="logo-image"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="logo-fallback" style="display: none;">
+                <span class="material-icons">apartment</span>
+            </div>
+            <div class="logo-text">
+                <h3 data-ar="شركة سمو النبلاء" data-en="Sumo Al-Nublaa Company">شركة سمو النبلاء</h3>
+                <span data-ar="للمقاولات العامة المحدودة" data-en="For General Contracting Ltd.">للمقاولات العامة المحدودة</span>
+            </div>
+        </div>
+        <div class="footer-contacts">
+            <div class="footer-contact">
+                <span class="material-icons">location_on</span>
+                <span data-ar="العراق - النجف الأشرف" data-en="Iraq - Najaf">العراق - النجف الأشرف</span>
+            </div>
+            <div class="footer-contact">
+                <span class="material-icons">phone</span>
+                <span>+964 XXX XXX XXXX</span>
+            </div>
+            <div class="footer-contact">
+                <span class="material-icons">email</span>
+                <span>info@sumoalnublaa.com</span>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="copyright" data-ar="جميع الحقوق محفوظة © ٢٠٢٤ شركة سمو النبلاء للمقاولات العامة المحدودة" data-en="© 2024 Sumo Al-Nublaa General Contracting Ltd. All Rights Reserved.">جميع الحقوق محفوظة © ٢٠٢٤ شركة سمو النبلاء للمقاولات العامة المحدودة</p>
+    </footer>
+
+    <!-- ==================== Modal للمشاريع ==================== -->
+    <div class="modal" id="projectModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">
+                    <span class="material-icons">water_drop</span>
+                </div>
+                <h2 id="modalTitle">عنوان المشروع</h2>
+                <span class="modal-badge" id="modalBadge">نوع المشروع</span>
+            </div>
+            <div class="modal-body">
+                <!-- وصف المشروع -->
+                <div class="modal-section">
+                    <div class="section-header">
+                        <span class="material-icons">description</span>
+                        <h3>نظرة عامة على المشروع</h3>
+                    </div>
+                    <p id="modalDescription">وصف المشروع</p>
+                </div>
+                
+                <!-- صور المشروع -->
+                <div class="modal-section" id="modalGallery">
+                    <div class="section-header">
+                        <span class="material-icons">photo_library</span>
+                        <h3>صور المشروع</h3>
+                    </div>
+                    <div class="modal-images" id="modalImages">
+                        <!-- سيتم إضافة الصور هنا -->
+                    </div>
+                </div>
+                
+                <!-- مميزات المشروع -->
+                <div class="modal-section">
+                    <div class="section-header">
+                        <span class="material-icons">star</span>
+                        <h3>مميزات المشروع</h3>
+                    </div>
+                    <ul id="modalFeatures">
+                        <li>ميزة 1</li>
+                    </ul>
+                </div>
+                
+                <!-- حالة المشروع -->
+                <div class="modal-status">
+                    <div class="status-item">
+                        <span class="material-icons" style="color: #4CAF50">check_circle</span>
+                        <span class="status-label">الحالة</span>
+                        <span class="status-value" style="color: #4CAF50">مكتمل</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="material-icons" style="color: #FFB300">verified</span>
+                        <span class="status-label">الجودة</span>
+                        <span class="status-value" style="color: #FFB300">ممتازة</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="material-icons" style="color: #2196F3">thumb_up</span>
+                        <span class="status-label">العميل</span>
+                        <span class="status-value" style="color: #2196F3">راضي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Image Viewer ==================== -->
+    <div class="image-viewer" id="imageViewer" onclick="closeImageViewer()">
+        <button class="viewer-close" onclick="closeImageViewer()">
+            <span class="material-icons">close</span>
+        </button>
+        <button class="viewer-nav viewer-prev" onclick="event.stopPropagation(); prevImage()">
+            <span class="material-icons">chevron_right</span>
+        </button>
+        <img id="viewerImage" src="" alt="صورة المشروع">
+        <button class="viewer-nav viewer-next" onclick="event.stopPropagation(); nextImage()">
+            <span class="material-icons">chevron_left</span>
+        </button>
+        <div class="viewer-counter" id="viewerCounter">1 / 5</div>
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <!-- 
+        📦 ملف البيانات
+        ================
+        يا صديقي هذا الملف فيه كل البيانات!
+        لو تريد تغير شي، عدّل بملف js/data.js
+    -->
+    <script src="js/data.js"></script>
+    
+    <script>
+        // ==========================================
+        // 🌐 نظام اللغات
+        // ==========================================
+        
+        // كشف لغة المتصفح تلقائياً
+        let currentLang = localStorage.getItem('lang') || 
+                          (navigator.language.startsWith('ar') ? 'ar' : 'en');
+        
+        // تطبيق اللغة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            applyLanguage(currentLang);
+        });
+        
+        // تبديل اللغة
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage(currentLang);
+        }
+        
+        // تطبيق اللغة على جميع العناصر
+        function applyLanguage(lang) {
+            // تغيير اتجاه الصفحة
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // تحديث زر اللغة
+            document.getElementById('langText').textContent = lang === 'ar' ? 'EN' : 'عربي';
+            
+            // تحديث جميع العناصر التي لها data-ar و data-en
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+            
+            // تحديث placeholders للنماذج
+            document.querySelectorAll('[data-placeholder-ar][data-placeholder-en]').forEach(el => {
+                el.placeholder = el.getAttribute('data-placeholder-' + lang);
+            });
+            
+            console.log('✅ تم تغيير اللغة إلى:', lang === 'ar' ? 'العربية' : 'English');
+        }
+    </script>
+    
+    <script>
+        // بيانات المشاريع
+        const projectsData = {
+            water1: {
+                icon: 'water_drop',
+                title: 'مجمع ماء الحيدرية',
+                badge: 'مشروع مائي - سعة ١٠٠٠م',
+                description: 'مشروع متكامل لتوفير المياه النظيفة يشمل محطة ضخ حديثة ومنظومة تنقية متطورة وشبكة توزيع واسعة. تم تنفيذ المشروع بأعلى المعايير الهندسية العالمية لضمان جودة المياه وكفاءة التوزيع.',
+                features: [
+                    'محطة ضخ بسعة ١٠٠٠ متر مكعب',
+                    'منظومة تنقية متطورة',
+                    'خزانات تخزين كبيرة',
+                    'شبكة أنابيب حديثة',
+                    'لوحات تحكم إلكترونية',
+                    'صيانة دورية مستمرة'
+                ],
+                images: [
+                    'assets/images/projects/water_complex/IMG_5194.JPG',
+                    'assets/images/projects/water_complex/IMG_5195.JPG',
+                    'assets/images/projects/water_complex/IMG_5198.JPG',
+                    'assets/images/projects/water_complex/IMG_5199.JPG',
+                    'assets/images/projects/water_complex/IMG_5200.JPG'
+                ]
+            },
+            water2: {
+                icon: 'waves',
+                title: 'مجمع ماء العبير',
+                badge: 'مشروع مائي متكامل',
+                description: 'مشروع مائي شامل يوفر المياه النقية للمنطقة. يتضمن أحدث تقنيات معالجة وتنقية المياه مع منظومة توزيع فعالة.',
+                features: [
+                    'أحواض معالجة حديثة',
+                    'مضخات صناعية قوية',
+                    'نظام تحكم آلي',
+                    'محطة سحب على النهر',
+                    'فلاتر رملية متعددة'
+                ],
+                images: [
+                    'assets/images/projects/water_complex/IMG_5201.JPG',
+                    'assets/images/projects/water_complex/IMG_5202.JPG',
+                    'assets/images/projects/water_complex/IMG_5203.JPG',
+                    'assets/images/projects/water_complex/IMG_5205.JPG',
+                    'assets/images/projects/water_complex/IMG_5206.JPG'
+                ]
+            },
+            exhibition: {
+                icon: 'museum',
+                title: 'معرض النجف الدولي',
+                badge: 'تصميم وتنفيذ',
+                description: 'معرض دولي متكامل تم تصميمه وتنفيذه بأحدث المواصفات العالمية. يضم قاعات عرض واسعة ومرافق خدمية متكاملة.',
+                features: [
+                    'قاعات عرض واسعة',
+                    'تصميم معماري حديث',
+                    'أنظمة إضاءة متطورة',
+                    'تكييف مركزي',
+                    'مواقف سيارات'
+                ],
+                images: [
+                    'assets/images/projects/water_complex/photo_1_2025-12-02_11-40-16.jpg',
+                    'assets/images/projects/water_complex/photo_2_2025-12-02_11-40-16.jpg'
+                ]
+            },
+            yasser: {
+                icon: 'apartment',
+                title: 'مجمع الياسر السكني',
+                badge: 'مجمع سكني نموذجي',
+                description: 'مجمع سكني متكامل يضم وحدات سكنية حديثة مع كافة الخدمات والمرافق. تم تصميمه ليوفر بيئة معيشية مثالية للعائلات.',
+                features: [
+                    'وحدات سكنية متنوعة',
+                    'مساحات خضراء واسعة',
+                    'مواقف سيارات',
+                    'خدمات أمنية',
+                    'ملاعب للأطفال'
+                ],
+                images: [
+                    'assets/images/projects/water_complex/photo_3_2025-12-02_11-40-16.jpg',
+                    'assets/images/projects/water_complex/photo_4_2025-12-02_11-40-16.jpg'
+                ]
+            },
+            peace: {
+                icon: 'home',
+                title: 'مجمع قرية السلام',
+                badge: 'مجمع سكني نموذجي',
+                description: 'مشروع سكني راقي يوفر بيئة معيشية هادئة وآمنة. يتميز بتصميم عصري ومرافق متكاملة.',
+                features: [
+                    'تصميم عصري',
+                    'بيئة هادئة',
+                    'خدمات متكاملة',
+                    'موقع متميز'
+                ],
+                images: [
+                    'assets/images/projects/water_complex/photo_5_2025-12-02_11-40-16.jpg'
+                ]
+            },
+            alfdar: {
+                icon: 'location_city',
+                title: 'مجمع الألف دار',
+                badge: 'مجمع سكني متكامل',
+                description: 'مشروع ضخم يضم ألف وحدة سكنية مع مرافق خدمية شاملة ومساحات خضراء واسعة.',
+                features: [
+                    'ألف وحدة سكنية',
+                    'مرافق خدمية شاملة',
+                    'مساحات خضراء',
+                    'مدارس ومساجد',
+                    'مراكز تجارية'
+                ],
+                images: []
+            },
+            roads: {
+                icon: 'add_road',
+                title: 'طرق حي المكرمة',
+                badge: 'بنية تحتية - النجف',
+                description: 'مشروع تطوير البنية التحتية يشمل تعبيد الطرق وتركيب الإنارة وشبكات الصرف الصحي.',
+                features: [
+                    'طرق معبدة حديثة',
+                    'إنارة LED',
+                    'شبكة صرف صحي',
+                    'أرصفة للمشاة'
+                ],
+                images: []
+            },
+            schools: {
+                icon: 'school',
+                title: 'مدارس بغداد',
+                badge: 'إنشاء مدارس',
+                description: 'بناء مدارس حديثة بمواصفات عالمية تشمل فصول دراسية مجهزة ومختبرات وملاعب رياضية.',
+                features: [
+                    'فصول دراسية مجهزة',
+                    'مختبرات علمية',
+                    'ملاعب رياضية',
+                    'قاعات متعددة الأغراض'
+                ],
+                images: []
+            }
+        };
+
+        let currentImages = [];
+        let currentImageIndex = 0;
+
+        // فتح نافذة المشروع
+        function openProject(projectId) {
+            const project = projectsData[projectId];
+            if (!project) return;
+
+            document.getElementById('modalIcon').innerHTML = `<span class="material-icons">${project.icon}</span>`;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalBadge').textContent = project.badge;
+            document.getElementById('modalDescription').textContent = project.description;
+            
+            // المميزات
+            const featuresHtml = project.features.map(f => `<li>${f}</li>`).join('');
+            document.getElementById('modalFeatures').innerHTML = featuresHtml;
+            
+            // الصور
+            currentImages = project.images;
+            const gallerySection = document.getElementById('modalGallery');
+            const imagesContainer = document.getElementById('modalImages');
+            
+            if (project.images && project.images.length > 0) {
+                gallerySection.style.display = 'block';
+                const imagesHtml = project.images.map((img, index) => `
+                    <div class="modal-image" onclick="openImageViewer(${index})">
+                        <img src="${img}" alt="صورة ${index + 1}" onerror="this.parentElement.style.display='none'">
+                        <div class="image-overlay">
+                            <span class="material-icons">zoom_in</span>
+                        </div>
+                    </div>
+                `).join('');
+                imagesContainer.innerHTML = imagesHtml;
+            } else {
+                gallerySection.style.display = 'none';
+            }
+            
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق النافذة
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // فتح عارض الصور
+        function openImageViewer(index) {
+            currentImageIndex = index;
+            updateViewerImage();
+            document.getElementById('imageViewer').classList.add('active');
+        }
+
+        // إغلاق عارض الصور
+        function closeImageViewer() {
+            document.getElementById('imageViewer').classList.remove('active');
+        }
+
+        // تحديث الصورة في العارض
+        function updateViewerImage() {
+            document.getElementById('viewerImage').src = currentImages[currentImageIndex];
+            document.getElementById('viewerCounter').textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+        }
+
+        // الصورة السابقة
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+            updateViewerImage();
+        }
+
+        // الصورة التالية
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % currentImages.length;
+            updateViewerImage();
+        }
+
+        // إغلاق بـ Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeImageViewer();
+            }
+            if (e.key === 'ArrowLeft') nextImage();
+            if (e.key === 'ArrowRight') prevImage();
+        });
+    </script>
+
+</body>
+</html>
