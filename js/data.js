@@ -1,177 +1,219 @@
-/* ========================================
-   📦 ملف البيانات - هنا كل بيانات الموقع
-   ========================================
-   
-   🔥 يا صديقي هذا الملف هو اللي راح تغيره!
-   
-   📌 شلون تستخدمه:
-   ----------------
-   1. كل البيانات موجودة هنا بشكل واضح
-   2. غيّر البيانات وراح يتغير الموقع تلقائياً
-   3. لو تريد تربط بـ Database، بدّل البيانات بـ fetch
-   
-   💡 ملاحظة مهمة:
-   ---------------
-   - كل عنصر له id فريد (لا تكرره)
-   - الصور لازم تكون موجودة بمجلد assets/images
-   - لو صورة مو موجودة راح تختفي تلقائياً
-   
-   ======================================== */
+/**
+ * ========================================
+ * SUMU AL NUBALA - Data Configuration
+ * ========================================
+ * 
+ * This file contains all website data.
+ * Easy to connect with any database (Firebase, Supabase, API, PHP).
+ * 
+ * Structure:
+ * - COMPANY: Company info (name, contact, logo)
+ * - STATS: Statistics numbers
+ * - GOALS: Company goals
+ * - SERVICES: Services offered
+ * - PROJECTS: Completed projects
+ * - PLANNED_PROJECTS: Projects in progress
+ * 
+ * ======================================== */
 
 
 // ==========================================
-// 🏢 بيانات الشركة الأساسية
+// COMPANY DATA
 // ==========================================
-// هاي البيانات تظهر بالـ Header و Footer
 const COMPANY = {
-    name: 'سمو النبلاء',
-    slogan: 'للمقاولات العامة المحدودة',
-    tagline: 'نبني أحلامكم بأيدٍ عراقية',
-    badge: 'شركة مقاولات عراقية رائدة',
+    name_ar: 'سمو النبلاء',
+    name_en: 'Sumu Al Nubala',
+    
+    slogan_ar: 'للمقاولات العامة المحدودة',
+    slogan_en: 'For General Contracting Ltd.',
+    
+    tagline_ar: 'نبني أحلامكم بأيدٍ عراقية',
+    tagline_en: 'Building your dreams with Iraqi hands',
+    
+    badge_ar: 'شركة مقاولات عراقية رائدة',
+    badge_en: 'Leading Iraqi Construction Company',
+    
     logo: 'assets/images/logo/logo.png',
     
-    // بيانات التواصل - غيّرها حسب بيانات الشركة الحقيقية
     contact: {
-        phone: '+964 XXX XXX XXXX',      // رقم الهاتف
-        email: 'info@sumoalnublaa.com',   // الإيميل
-        location: 'العراق - النجف الأشرف' // العنوان
+        phone: '+964 XXX XXX XXXX',
+        email: 'info@sumunubala.com',
+        location_ar: 'العراق - النجف الأشرف',
+        location_en: 'Iraq - Najaf'
     }
 };
 
 
 // ==========================================
-// 📊 الإحصائيات
+// STATISTICS
 // ==========================================
-// هاي الأرقام تظهر بقسم "عن الشركة"
 const STATS = [
-    { number: '١٥+', label: 'سنوات خبرة' },
-    { number: '٥٠+', label: 'مشروع منجز' },
-    { number: '١٠٠+', label: 'عميل راضي' },
-    { number: '٢٠٠+', label: 'موظف متخصص' }
-];
-
-
-// ==========================================
-// 🎯 أهداف الشركة
-// ==========================================
-// كل هدف له: icon (اسم الأيقونة) + title + description + color
-// الأيقونات من: https://fonts.google.com/icons
-const GOALS = [
-    {
+    { 
         id: 1,
-        icon: 'handshake',           // أيقونة المصافحة
-        title: 'بناء علاقات قوية',
-        description: 'بناء علاقات قوية مع العملاء والموردين',
-        color: '#4FC3F7'             // لون سماوي
+        number_ar: '١٥+', number_en: '15+',
+        label_ar: 'سنوات خبرة', label_en: 'Years Experience'
     },
-    {
+    { 
         id: 2,
-        icon: 'lightbulb',           // أيقونة المصباح
-        title: 'الابتكار والتطوير',
-        description: 'الابتكار والتطوير المستمر في جميع المجالات',
-        color: '#FFB300'             // لون ذهبي
+        number_ar: '٥٠+', number_en: '50+',
+        label_ar: 'مشروع منجز', label_en: 'Projects Done'
     },
-    {
+    { 
         id: 3,
-        icon: 'verified',            // أيقونة التحقق
-        title: 'خدمات عالية الجودة',
-        description: 'تقديم خدمات عالية الجودة تفوق التوقعات',
-        color: '#81C784'             // لون أخضر
+        number_ar: '١٠٠+', number_en: '100+',
+        label_ar: 'عميل راضي', label_en: 'Happy Clients'
     },
-    {
+    { 
         id: 4,
-        icon: 'people',              // أيقونة الناس
-        title: 'التنمية المجتمعية',
-        description: 'المساهمة في التنمية المجتمعية',
-        color: '#BA68C8'             // لون بنفسجي
-    },
-    {
-        id: 5,
-        icon: 'schedule',            // أيقونة الساعة
-        title: 'الالتزام بالمواعيد',
-        description: 'الالتزام بالمواعيد الزمنية لإنجاز المشاريع',
-        color: '#E57373'             // لون أحمر
-    },
-    {
-        id: 6,
-        icon: 'trending_up',         // أيقونة السهم للأعلى
-        title: 'النمو والتوسع',
-        description: 'السعي للتوسع في السوق وزيادة الحصة السوقية',
-        color: '#4DD0E1'             // لون تركواز
+        number_ar: '٢٠٠+', number_en: '200+',
+        label_ar: 'موظف متخصص', label_en: 'Employees'
     }
 ];
 
 
 // ==========================================
-// 🛠️ الخدمات
+// COMPANY GOALS
+// ==========================================
+// Icons: https://fonts.google.com/icons
+const GOALS = [
+    {
+        id: 1,
+        icon: 'handshake',
+        color: '#4FC3F7',
+        title_ar: 'بناء علاقات قوية',
+        title_en: 'Building Strong Relationships',
+        description_ar: 'بناء علاقات قوية مع العملاء والموردين',
+        description_en: 'Building strong relationships with clients and suppliers'
+    },
+    {
+        id: 2,
+        icon: 'lightbulb',
+        color: '#FFB300',
+        title_ar: 'الابتكار والتطوير',
+        title_en: 'Innovation & Development',
+        description_ar: 'الابتكار والتطوير المستمر في جميع المجالات',
+        description_en: 'Continuous innovation and development in all areas'
+    },
+    {
+        id: 3,
+        icon: 'verified',
+        color: '#81C784',
+        title_ar: 'خدمات عالية الجودة',
+        title_en: 'High Quality Services',
+        description_ar: 'تقديم خدمات عالية الجودة تفوق التوقعات',
+        description_en: 'Providing high quality services that exceed expectations'
+    },
+    {
+        id: 4,
+        icon: 'people',
+        color: '#BA68C8',
+        title_ar: 'التنمية المجتمعية',
+        title_en: 'Community Development',
+        description_ar: 'المساهمة في التنمية المجتمعية',
+        description_en: 'Contributing to community development'
+    },
+    {
+        id: 5,
+        icon: 'schedule',
+        color: '#E57373',
+        title_ar: 'الالتزام بالمواعيد',
+        title_en: 'Meeting Deadlines',
+        description_ar: 'الالتزام بالمواعيد الزمنية لإنجاز المشاريع',
+        description_en: 'Commitment to project completion deadlines'
+    },
+    {
+        id: 6,
+        icon: 'trending_up',
+        color: '#4DD0E1',
+        title_ar: 'النمو والتوسع',
+        title_en: 'Growth & Expansion',
+        description_ar: 'السعي للتوسع في السوق وزيادة الحصة السوقية',
+        description_en: 'Seeking market expansion and increasing market share'
+    }
+];
+
+
+// ==========================================
+// SERVICES
 // ==========================================
 const SERVICES = [
     {
         id: 1,
         icon: 'home_work',
-        title: 'المباني السكنية',
-        description: 'بناء وتطوير المجمعات السكنية الحديثة'
+        title_ar: 'المباني السكنية',
+        title_en: 'Residential Buildings',
+        description_ar: 'بناء وتطوير المجمعات السكنية الحديثة',
+        description_en: 'Building and developing modern residential complexes'
     },
     {
         id: 2,
         icon: 'store',
-        title: 'المباني التجارية',
-        description: 'إنشاء المراكز التجارية والمعارض'
+        title_ar: 'المباني التجارية',
+        title_en: 'Commercial Buildings',
+        description_ar: 'إنشاء المراكز التجارية والمعارض',
+        description_en: 'Construction of commercial centers and exhibitions'
     },
     {
         id: 3,
         icon: 'factory',
-        title: 'المباني الصناعية',
-        description: 'بناء المصانع والمنشآت الصناعية'
+        title_ar: 'المباني الصناعية',
+        title_en: 'Industrial Buildings',
+        description_ar: 'بناء المصانع والمنشآت الصناعية',
+        description_en: 'Building factories and industrial facilities'
     },
     {
         id: 4,
         icon: 'route',
-        title: 'الطرق والجسور',
-        description: 'تنفيذ مشاريع البنية التحتية'
+        title_ar: 'الطرق والجسور',
+        title_en: 'Roads & Bridges',
+        description_ar: 'تنفيذ مشاريع البنية التحتية',
+        description_en: 'Implementation of infrastructure projects'
     },
     {
         id: 5,
         icon: 'water_drop',
-        title: 'مشاريع المياه',
-        description: 'محطات التنقية والضخ والتوزيع'
+        title_ar: 'مشاريع المياه',
+        title_en: 'Water Projects',
+        description_ar: 'محطات التنقية والضخ والتوزيع',
+        description_en: 'Purification, pumping and distribution stations'
     },
     {
         id: 6,
         icon: 'build',
-        title: 'الصيانة',
-        description: 'خدمات صيانة دورية وطارئة'
+        title_ar: 'الصيانة',
+        title_en: 'Maintenance',
+        description_ar: 'خدمات صيانة دورية وطارئة',
+        description_en: 'Periodic and emergency maintenance services'
     }
 ];
 
 
 // ==========================================
-// 🏗️ المشاريع
+// PROJECTS
 // ==========================================
-// 💡 هذا أهم قسم - كل مشروع له:
-//    - id: رقم فريد (لا تكرره)
-//    - icon: أيقونة من Material Icons
-//    - title: اسم المشروع
-//    - badge: نوع المشروع
-//    - description: وصف تفصيلي
-//    - features: قائمة المميزات
-//    - images: قائمة الصور (المسار الكامل)
-//    - status: الحالة (completed, in_progress, planned)
-
 const PROJECTS = [
     {
         id: 'water1',
         icon: 'water_drop',
-        title: 'مجمع ماء الحيدرية',
-        badge: 'مشروع مائي - سعة ١٠٠٠م',
-        description: 'مشروع متكامل لتوفير المياه النظيفة يشمل محطة ضخ حديثة ومنظومة تنقية متطورة وشبكة توزيع واسعة. تم تنفيذ المشروع بأعلى المعايير الهندسية العالمية لضمان جودة المياه وكفاءة التوزيع.',
-        features: [
+        title_ar: 'مجمع ماء الحيدرية',
+        title_en: 'Al-Haidariya Water Complex',
+        badge_ar: 'مشروع مائي - سعة ١٠٠٠م',
+        badge_en: 'Water Project - 1000m Capacity',
+        description_ar: 'مشروع متكامل لتوفير المياه النظيفة يشمل محطة ضخ حديثة ومنظومة تنقية متطورة وشبكة توزيع واسعة.',
+        description_en: 'Complete project for clean water supply including modern pumping station, advanced purification system and wide distribution network.',
+        features_ar: [
             'محطة ضخ بسعة ١٠٠٠ متر مكعب',
             'منظومة تنقية متطورة',
             'خزانات تخزين كبيرة',
             'شبكة أنابيب حديثة',
-            'لوحات تحكم إلكترونية',
-            'صيانة دورية مستمرة'
+            'لوحات تحكم إلكترونية'
+        ],
+        features_en: [
+            '1000 cubic meter pumping station',
+            'Advanced purification system',
+            'Large storage tanks',
+            'Modern pipe network',
+            'Electronic control panels'
         ],
         images: [
             'assets/images/projects/water_complex/IMG_5194.JPG',
@@ -185,16 +227,14 @@ const PROJECTS = [
     {
         id: 'water2',
         icon: 'waves',
-        title: 'مجمع ماء العبير',
-        badge: 'مشروع مائي متكامل',
-        description: 'مشروع مائي شامل يوفر المياه النقية للمنطقة. يتضمن أحدث تقنيات معالجة وتنقية المياه مع منظومة توزيع فعالة.',
-        features: [
-            'أحواض معالجة حديثة',
-            'مضخات صناعية قوية',
-            'نظام تحكم آلي',
-            'محطة سحب على النهر',
-            'فلاتر رملية متعددة'
-        ],
+        title_ar: 'مجمع ماء العبير',
+        title_en: 'Al-Abeer Water Complex',
+        badge_ar: 'مشروع مائي متكامل',
+        badge_en: 'Integrated Water Project',
+        description_ar: 'مشروع مائي شامل يوفر المياه النقية للمنطقة.',
+        description_en: 'Comprehensive water project providing clean water to the area.',
+        features_ar: ['أحواض معالجة حديثة', 'مضخات صناعية قوية', 'نظام تحكم آلي'],
+        features_en: ['Modern treatment pools', 'Powerful industrial pumps', 'Automatic control system'],
         images: [
             'assets/images/projects/water_complex/IMG_5201.JPG',
             'assets/images/projects/water_complex/IMG_5202.JPG',
@@ -207,16 +247,14 @@ const PROJECTS = [
     {
         id: 'exhibition',
         icon: 'museum',
-        title: 'معرض النجف الدولي',
-        badge: 'تصميم وتنفيذ',
-        description: 'معرض دولي متكامل تم تصميمه وتنفيذه بأحدث المواصفات العالمية. يضم قاعات عرض واسعة ومرافق خدمية متكاملة.',
-        features: [
-            'قاعات عرض واسعة',
-            'تصميم معماري حديث',
-            'أنظمة إضاءة متطورة',
-            'تكييف مركزي',
-            'مواقف سيارات'
-        ],
+        title_ar: 'معرض النجف الدولي',
+        title_en: 'Najaf International Exhibition',
+        badge_ar: 'تصميم وتنفيذ',
+        badge_en: 'Design & Build',
+        description_ar: 'معرض دولي متكامل تم تصميمه وتنفيذه بأحدث المواصفات العالمية.',
+        description_en: 'Integrated international exhibition designed with latest global specifications.',
+        features_ar: ['قاعات عرض واسعة', 'تصميم معماري حديث', 'تكييف مركزي'],
+        features_en: ['Large exhibition halls', 'Modern architectural design', 'Central air conditioning'],
         images: [
             'assets/images/projects/water_complex/photo_1_2025-12-02_11-40-16.jpg',
             'assets/images/projects/water_complex/photo_2_2025-12-02_11-40-16.jpg'
@@ -226,16 +264,14 @@ const PROJECTS = [
     {
         id: 'yasser',
         icon: 'apartment',
-        title: 'مجمع الياسر السكني',
-        badge: 'مجمع سكني نموذجي',
-        description: 'مجمع سكني متكامل يضم وحدات سكنية حديثة مع كافة الخدمات والمرافق.',
-        features: [
-            'وحدات سكنية متنوعة',
-            'مساحات خضراء واسعة',
-            'مواقف سيارات',
-            'خدمات أمنية',
-            'ملاعب للأطفال'
-        ],
+        title_ar: 'مجمع الياسر السكني',
+        title_en: 'Al-Yasser Residential Complex',
+        badge_ar: 'مجمع سكني نموذجي',
+        badge_en: 'Model Residential Complex',
+        description_ar: 'مجمع سكني متكامل يضم وحدات سكنية حديثة مع كافة الخدمات.',
+        description_en: 'Integrated residential complex with modern housing units and all services.',
+        features_ar: ['وحدات سكنية متنوعة', 'مساحات خضراء', 'مواقف سيارات'],
+        features_en: ['Various housing units', 'Green spaces', 'Parking lots'],
         images: [
             'assets/images/projects/water_complex/photo_3_2025-12-02_11-40-16.jpg',
             'assets/images/projects/water_complex/photo_4_2025-12-02_11-40-16.jpg'
@@ -245,15 +281,14 @@ const PROJECTS = [
     {
         id: 'peace',
         icon: 'home',
-        title: 'مجمع قرية السلام',
-        badge: 'مجمع سكني نموذجي',
-        description: 'مشروع سكني راقي يوفر بيئة معيشية هادئة وآمنة.',
-        features: [
-            'تصميم عصري',
-            'بيئة هادئة',
-            'خدمات متكاملة',
-            'موقع متميز'
-        ],
+        title_ar: 'مجمع قرية السلام',
+        title_en: 'Peace Village Complex',
+        badge_ar: 'مجمع سكني نموذجي',
+        badge_en: 'Model Residential Complex',
+        description_ar: 'مشروع سكني راقي يوفر بيئة معيشية هادئة وآمنة.',
+        description_en: 'Upscale residential project providing quiet and safe living environment.',
+        features_ar: ['تصميم عصري', 'بيئة هادئة', 'خدمات متكاملة'],
+        features_en: ['Modern design', 'Quiet environment', 'Integrated services'],
         images: [
             'assets/images/projects/water_complex/photo_5_2025-12-02_11-40-16.jpg'
         ],
@@ -262,46 +297,42 @@ const PROJECTS = [
     {
         id: 'alfdar',
         icon: 'location_city',
-        title: 'مجمع الألف دار',
-        badge: 'مجمع سكني متكامل',
-        description: 'مشروع ضخم يضم ألف وحدة سكنية مع مرافق خدمية شاملة.',
-        features: [
-            'ألف وحدة سكنية',
-            'مرافق خدمية شاملة',
-            'مساحات خضراء',
-            'مدارس ومساجد',
-            'مراكز تجارية'
-        ],
-        images: [],  // لسه ما عدنا صور - ضيف الصور هنا
+        title_ar: 'مجمع الألف دار',
+        title_en: 'Al-Alf Dar Complex',
+        badge_ar: 'مجمع سكني متكامل',
+        badge_en: 'Integrated Residential Complex',
+        description_ar: 'مشروع ضخم يضم ألف وحدة سكنية مع مرافق خدمية شاملة.',
+        description_en: 'Large project with 1000 housing units and comprehensive service facilities.',
+        features_ar: ['ألف وحدة سكنية', 'مرافق خدمية شاملة', 'مساحات خضراء'],
+        features_en: ['1000 housing units', 'Comprehensive facilities', 'Green spaces'],
+        images: [],
         status: 'completed'
     },
     {
         id: 'roads',
         icon: 'add_road',
-        title: 'طرق حي المكرمة',
-        badge: 'بنية تحتية - النجف',
-        description: 'مشروع تطوير البنية التحتية يشمل تعبيد الطرق وتركيب الإنارة.',
-        features: [
-            'طرق معبدة حديثة',
-            'إنارة LED',
-            'شبكة صرف صحي',
-            'أرصفة للمشاة'
-        ],
+        title_ar: 'طرق حي المكرمة',
+        title_en: 'Al-Mukarama District Roads',
+        badge_ar: 'بنية تحتية - النجف',
+        badge_en: 'Infrastructure - Najaf',
+        description_ar: 'مشروع تطوير البنية التحتية يشمل تعبيد الطرق وتركيب الإنارة.',
+        description_en: 'Infrastructure development project including road paving and lighting installation.',
+        features_ar: ['طرق معبدة حديثة', 'إنارة LED', 'شبكة صرف صحي'],
+        features_en: ['Modern paved roads', 'LED lighting', 'Sewage network'],
         images: [],
         status: 'completed'
     },
     {
         id: 'schools',
         icon: 'school',
-        title: 'مدارس بغداد',
-        badge: 'إنشاء مدارس',
-        description: 'بناء مدارس حديثة بمواصفات عالمية.',
-        features: [
-            'فصول دراسية مجهزة',
-            'مختبرات علمية',
-            'ملاعب رياضية',
-            'قاعات متعددة الأغراض'
-        ],
+        title_ar: 'مدارس بغداد',
+        title_en: 'Baghdad Schools',
+        badge_ar: 'إنشاء مدارس',
+        badge_en: 'School Construction',
+        description_ar: 'بناء مدارس حديثة بمواصفات عالمية.',
+        description_en: 'Building modern schools with international specifications.',
+        features_ar: ['فصول دراسية مجهزة', 'مختبرات علمية', 'ملاعب رياضية'],
+        features_en: ['Equipped classrooms', 'Science labs', 'Sports fields'],
         images: [],
         status: 'completed'
     }
@@ -309,142 +340,60 @@ const PROJECTS = [
 
 
 // ==========================================
-// 📈 المشاريع المخططة (قيد التنفيذ)
+// PLANNED PROJECTS
 // ==========================================
 const PLANNED_PROJECTS = [
     {
         id: 1,
-        title: 'استثمار مجمع سكني في النجف',
-        percentage: 23  // نسبة الإنجاز
+        title_ar: 'استثمار مجمع سكني في النجف',
+        title_en: 'Residential complex investment in Najaf',
+        percentage: 23
     },
     {
         id: 2,
-        title: 'استثمار مجمع الحسام السكني',
+        title_ar: 'استثمار مجمع الحسام السكني',
+        title_en: 'Al-Hussam residential complex investment',
         percentage: 15
     },
     {
         id: 3,
-        title: 'استثمارات أخرى قيد التنفيذ',
+        title_ar: 'استثمارات أخرى قيد التنفيذ',
+        title_en: 'Other investments under implementation',
         percentage: 35
     }
 ];
 
 
 // ==========================================
-// 🔧 للربط مع Database
+// HERO SLIDER IMAGES
 // ==========================================
-/*
-   🔥 يا صديقي لو تريد تربط بـ Database، اتبع هاي الخطوات:
-   
-   ========================================
-   الطريقة 1: استخدام API (الأسهل)
-   ========================================
-   
-   بدل ما تكتب البيانات يدوياً، اجلبها من API:
-   
-   // مثال: جلب المشاريع من API
-   async function loadProjects() {
-       try {
-           const response = await fetch('https://your-api.com/projects');
-           const data = await response.json();
-           return data;
-       } catch (error) {
-           console.log('خطأ بجلب البيانات:', error);
-           return PROJECTS; // استخدم البيانات المحلية كـ backup
-       }
-   }
-   
-   ========================================
-   الطريقة 2: استخدام Firebase
-   ========================================
-   
-   1. روح على https://firebase.google.com
-   2. اعمل مشروع جديد
-   3. فعّل Firestore Database
-   4. انسخ الـ config
-   
-   // أضف هذا الكود:
-   import { initializeApp } from 'firebase/app';
-   import { getFirestore, collection, getDocs } from 'firebase/firestore';
-   
-   const firebaseConfig = {
-       apiKey: "YOUR_API_KEY",
-       authDomain: "your-project.firebaseapp.com",
-       projectId: "your-project-id"
-   };
-   
-   const app = initializeApp(firebaseConfig);
-   const db = getFirestore(app);
-   
-   // جلب المشاريع
-   async function getProjects() {
-       const snapshot = await getDocs(collection(db, 'projects'));
-       return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-   }
-   
-   ========================================
-   الطريقة 3: استخدام Supabase
-   ========================================
-   
-   1. روح على https://supabase.com
-   2. اعمل مشروع جديد
-   3. اعمل table اسمه projects
-   
-   import { createClient } from '@supabase/supabase-js';
-   
-   const supabase = createClient('YOUR_URL', 'YOUR_KEY');
-   
-   async function getProjects() {
-       const { data, error } = await supabase
-           .from('projects')
-           .select('*');
-       return data;
-   }
-   
-   ========================================
-   الطريقة 4: PHP + MySQL (للسيرفر العادي)
-   ========================================
-   
-   اعمل ملف PHP بالسيرفر:
-   
-   <?php
-   // get-projects.php
-   header('Content-Type: application/json');
-   header('Access-Control-Allow-Origin: *');
-   
-   $conn = new mysqli("localhost", "username", "password", "database");
-   $result = $conn->query("SELECT * FROM projects");
-   
-   $projects = [];
-   while ($row = $result->fetch_assoc()) {
-       $projects[] = $row;
-   }
-   
-   echo json_encode($projects);
-   ?>
-   
-   // وبالـ JavaScript:
-   async function getProjects() {
-       const response = await fetch('https://your-site.com/get-projects.php');
-       return await response.json();
-   }
-
-*/
+const HERO_IMAGES = [
+    'assets/images/projects/water_complex/IMG_5194.JPG',
+    'assets/images/projects/water_complex/IMG_5201.JPG',
+    'assets/images/projects/water_complex/photo_1_2025-12-02_11-40-16.jpg',
+    'assets/images/projects/water_complex/photo_3_2025-12-02_11-40-16.jpg',
+    'assets/images/projects/water_complex/photo_5_2025-12-02_11-40-16.jpg'
+];
 
 
 // ==========================================
-// 📤 تصدير البيانات (لا تمسح هذا السطر!)
+// EXPORT DATA
 // ==========================================
-// هاي الأسطر تخلي البيانات متاحة للاستخدام بالصفحة
 window.SumoData = {
     COMPANY,
     STATS,
     GOALS,
     SERVICES,
     PROJECTS,
-    PLANNED_PROJECTS
+    PLANNED_PROJECTS,
+    HERO_IMAGES
 };
 
-console.log('✅ تم تحميل بيانات الموقع بنجاح!');
-console.log('📊 عدد المشاريع:', PROJECTS.length);
-console.log('🛠️ عدد الخدمات:', SERVICES.length);
+// For direct access
+window.COMPANY = COMPANY;
+window.STATS = STATS;
+window.GOALS = GOALS;
+window.SERVICES = SERVICES;
+window.PROJECTS = PROJECTS;
+window.PLANNED_PROJECTS = PLANNED_PROJECTS;
+window.HERO_IMAGES = HERO_IMAGES;

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - سمو النبلاء</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="material-icons">apartment</span>
+            <h2>لوحة التحكم</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="projects">
+                <span class="material-icons">work</span>
+                <span>المشاريع</span>
+            </a>
+            <a href="#" class="nav-item" data-section="services">
+                <span class="material-icons">build</span>
+                <span>الخدمات</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <span class="material-icons">settings</span>
+                <span>الإعدادات</span>
+            </a>
+            <a href="index.html" class="nav-item">
+                <span class="material-icons">home</span>
+                <span>الموقع الرئيسي</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>إدارة المشاريع</h1>
+            <button class="btn btn-primary" onclick="openAddProjectModal()">
+                <span class="material-icons">add</span>
+                إضافة مشروع
+            </button>
+        </header>
+
+        <!-- Projects Grid -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2>جميع المشاريع</h2>
+                <div class="filter-group">
+                    <select id="statusFilter" onchange="filterProjects()">
+                        <option value="all">جميع الحالات</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="in_progress">قيد التنفيذ</option>
+                        <option value="planned">مخطط</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة مشروع جديد</h2>
+                <button class="close-btn" onclick="closeProjectModal()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form id="projectForm" onsubmit="saveProject(event)">
+                <input type="hidden" id="projectId" name="id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المشروع (عربي) *</label>
+                        <input type="text" id="titleAr" name="title_ar" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Name (English) *</label>
+                        <input type="text" id="titleEn" name="title_en" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الشارة (عربي)</label>
+                        <input type="text" id="badgeAr" name="badge_ar" placeholder="مثال: مشروع مائي">
+                    </div>
+                    <div class="form-group">
+                        <label>Badge (English)</label>
+                        <input type="text" id="badgeEn" name="badge_en" placeholder="Example: Water Project">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>الوصف (عربي) *</label>
+                        <textarea id="descriptionAr" name="description_ar" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Description (English) *</label>
+                        <textarea id="descriptionEn" name="description_en" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الأيقونة</label>
+                        <select id="projectIcon" name="icon">
+                            <option value="water_drop">💧 مياه</option>
+                            <option value="apartment">🏢 سكني</option>
+                            <option value="store">🏪 تجاري</option>
+                            <option value="factory">🏭 صناعي</option>
+                            <option value="route">🛣️ طرق</option>
+                            <option value="school">🏫 مدارس</option>
+                            <option value="museum">🏛️ معارض</option>
+                            <option value="home">🏠 منازل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة</label>
+                        <select id="projectStatus" name="status">
+                            <option value="completed">مكتمل</option>
+                            <option value="in_progress">قيد التنفيذ</option>
+                            <option value="planned">مخطط</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>المميزات (عربي) - كل سطر ميزة واحدة</label>
+                        <textarea id="featuresAr" name="features_ar" rows="3" placeholder="محطة ضخ&#10;منظومة تنقية&#10;خزانات تخزين"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Features (English) - One per line</label>
+                        <textarea id="featuresEn" name="features_en" rows="3" placeholder="Pumping station&#10;Purification system&#10;Storage tanks"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>صور المشروع</label>
+                        <div class="image-upload-area" id="imageUploadArea">
+                            <input type="file" id="imageInput" multiple accept="image/*" onchange="handleImageUpload(event)">
+                            <span class="material-icons">cloud_upload</span>
+                            <p>اسحب الصور هنا أو انقر للاختيار</p>
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProjectModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ المشروع</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>تأكيد الحذف</h2>
+                <button class="close-btn" onclick="closeDeleteModal()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من حذف هذا المشروع؟</p>
+                <p class="text-muted">لا يمكن التراجع عن هذا الإجراء.</p>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="material-icons" id="toastIcon">check_circle</span>
+        <span id="toastMessage">تم الحفظ بنجاح</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

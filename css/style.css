@@ -110,6 +110,17 @@ ul {
     color: var(--gold);
 }
 
+/* منع انقلاب اسم الشركة في اللغة الإنجليزية */
+html[dir="ltr"] .logo-text {
+    text-align: left;
+}
+
+html[dir="ltr"] .logo-text h1,
+html[dir="ltr"] .logo-text span {
+    direction: ltr;
+    unicode-bidi: bidi-override;
+}
+
 .nav-links {
     display: flex;
     gap: 8px;
@@ -177,13 +188,134 @@ ul {
 .hero {
     width: 100%;
     padding: 120px 40px;
-    background: radial-gradient(ellipse at top right, var(--blue-dark), var(--blue-medium), var(--bg-primary));
     text-align: center;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Hero Slider */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 1s ease, transform 6s ease;
+}
+
+.hero-slider .slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 14, 26, 0.7) 0%,
+        rgba(10, 14, 26, 0.5) 50%,
+        rgba(10, 14, 26, 0.8) 100%
+    );
+    z-index: 1;
+}
+
+/* Slider Navigation Buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255, 179, 0, 0.2);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.slider-btn:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn .material-icons {
+    font-size: 30px;
+}
+
+.slider-prev {
+    right: 30px;
+}
+
+.slider-next {
+    left: 30px;
+}
+
+/* Slider Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+}
+
+.slider-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.slider-dots .dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.slider-dots .dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+    box-shadow: 0 0 15px rgba(255, 179, 0, 0.6);
 }
 
 .hero-content {
     max-width: 900px;
     margin: 0 auto;
+    position: relative;
+    z-index: 5;
 }
 
 /* Badge */
@@ -225,6 +357,11 @@ ul {
     gap: 16px;
     flex-wrap: wrap;
     margin-bottom: 20px;
+}
+
+/* منع انقلاب عنوان الشركة في اللغة الإنجليزية */
+html[dir="ltr"] .animated-title {
+    flex-direction: row;
 }
 
 .animated-title .word {
@@ -621,6 +758,158 @@ ul {
     color: var(--text-muted);
 }
 
+/* ==================== New Projects Grid with Images ==================== */
+.projects-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.project-card-new {
+    background-color: var(--bg-secondary);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card-new:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(255, 179, 0, 0.15);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-medium));
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card-new:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 14, 26, 0.9) 0%, rgba(10, 14, 26, 0.3) 50%, transparent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card-new:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay .material-icons {
+    font-size: 50px;
+    color: var(--gold);
+    background: rgba(255, 179, 0, 0.2);
+    border-radius: 50%;
+    padding: 15px;
+    border: 2px solid var(--gold);
+}
+
+.project-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--bg-primary);
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(255, 179, 0, 0.4);
+}
+
+html[dir="ltr"] .project-badge {
+    right: auto;
+    left: 15px;
+}
+
+.project-info {
+    padding: 24px;
+}
+
+.project-info h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-white);
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.project-card-new:hover .project-info h3 {
+    color: var(--gold);
+}
+
+.project-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Fallback Icon for projects without images */
+.project-icon-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-medium) 50%, rgba(255, 179, 0, 0.1) 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.project-icon-fallback.fallback-hidden {
+    display: none;
+}
+
+.project-image.no-image .project-icon-fallback.fallback-hidden {
+    display: flex;
+}
+
+.project-icon-fallback .material-icons {
+    font-size: 80px;
+    color: var(--blue-light);
+    transition: all 0.3s ease;
+}
+
+.project-card-new.has-icon:hover .project-icon-fallback .material-icons,
+.project-card-new:hover .project-image.no-image .project-icon-fallback .material-icons {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+/* Responsive for new projects grid */
+@media (max-width: 768px) {
+    .projects-grid-new {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .project-image {
+        height: 200px;
+    }
+}
+
 /* ==================== Planned Projects Section ==================== */
 .planned-projects {
     background: linear-gradient(135deg, var(--blue-dark), var(--blue-medium), var(--bg-primary));
@@ -806,6 +1095,13 @@ ul {
 .footer-logo span {
     font-size: 14px;
     color: var(--gold);
+}
+
+/* منع انقلاب اسم الشركة في Footer للغة الإنجليزية */
+html[dir="ltr"] .footer-logo .logo-text h3,
+html[dir="ltr"] .footer-logo .logo-text span {
+    direction: ltr;
+    unicode-bidi: bidi-override;
 }
 
 .footer-contacts {
@@ -1246,6 +1542,24 @@ ul {
     
     .project-card {
         width: calc(50% - 10px);
+    }
+    
+    /* Slider responsive */
+    .slider-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .slider-prev {
+        right: 15px;
+    }
+    
+    .slider-next {
+        left: 15px;
+    }
+    
+    .slider-btn .material-icons {
+        font-size: 24px;
     }
 }
 

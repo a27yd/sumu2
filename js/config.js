@@ -1,43 +1,40 @@
-/* ========================================
-   إعدادات الموقع - Configuration
-   ========================================
-   
-   📌 هذا الملف يحتوي على إعدادات الربط مع Database
-   📌 عدّل هذه الإعدادات حسب احتياجاتك
-   
-   ======================================== */
+/**
+ * ========================================
+ * SUMU AL NUBALA - Configuration
+ * ========================================
+ * 
+ * Database connection settings.
+ * Supports: REST API, Firebase, Supabase, PHP/MySQL
+ * 
+ * ======================================== */
+
 
 const CONFIG = {
     
-    // ==================== إعدادات API ====================
-    // غيّر هذه القيم للربط مع الـ Backend الخاص بك
+    // ==================== API Settings ====================
     api: {
-        // رابط الـ API الأساسي
-        baseUrl: '', // مثال: 'https://api.sumoalnublaa.com'
+        baseUrl: '', // Example: 'https://api.sumunubala.com'
         
-        // نقاط النهاية (Endpoints)
         endpoints: {
-            company: '/company',      // بيانات الشركة
-            contact: '/contact',      // بيانات التواصل
-            stats: '/stats',          // الإحصائيات
-            goals: '/goals',          // الأهداف
-            services: '/services',    // الخدمات
-            projects: '/projects',    // المشاريع
-            planned: '/planned',      // المشاريع المخططة
-            submitContact: '/contact/submit'  // إرسال نموذج التواصل
+            company: '/company',
+            contact: '/contact',
+            stats: '/stats',
+            goals: '/goals',
+            services: '/services',
+            projects: '/projects',
+            planned: '/planned',
+            submitContact: '/contact/submit'
         },
         
-        // Headers للـ API
         headers: {
-            'Content-Type': 'application/json',
-            // 'Authorization': 'Bearer YOUR_TOKEN' // إذا كان API محمي
+            'Content-Type': 'application/json'
+            // 'Authorization': 'Bearer YOUR_TOKEN'
         }
     },
     
-    // ==================== إعدادات Firebase ====================
-    // إذا كنت تستخدم Firebase
+    // ==================== Firebase Settings ====================
     firebase: {
-        enabled: false, // غيّر إلى true لتفعيل Firebase
+        enabled: false,
         config: {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -56,10 +53,9 @@ const CONFIG = {
         }
     },
     
-    // ==================== إعدادات Supabase ====================
-    // إذا كنت تستخدم Supabase
+    // ==================== Supabase Settings ====================
     supabase: {
-        enabled: false, // غيّر إلى true لتفعيل Supabase
+        enabled: false,
         url: 'https://YOUR_PROJECT.supabase.co',
         anonKey: 'YOUR_ANON_KEY',
         tables: {
@@ -72,32 +68,28 @@ const CONFIG = {
         }
     },
     
-    // ==================== إعدادات عامة ====================
+    // ==================== General Settings ====================
     settings: {
-        // اللغة الافتراضية
-        defaultLang: 'ar', // 'ar' أو 'en'
-        
-        // تفعيل التخزين المؤقت
+        defaultLang: 'ar',
         enableCache: true,
-        cacheDuration: 3600000, // ساعة واحدة بالميلي ثانية
-        
-        // تفعيل وضع التطوير (يظهر logs في Console)
-        devMode: true
+        cacheDuration: 3600000, // 1 hour
+        devMode: false
     }
 };
 
-// ========================================
-// 🔗 دوال مساعدة للربط مع Database
-// ========================================
+
+// ==========================================
+// API HELPER FUNCTIONS
+// ==========================================
 
 /**
- * جلب البيانات من API
- * @param {string} endpoint - نقطة النهاية
- * @returns {Promise<any>} البيانات
+ * Fetch data from API
+ * @param {string} endpoint
+ * @returns {Promise<any>}
  */
 async function fetchFromAPI(endpoint) {
     if (!CONFIG.api.baseUrl) {
-        console.warn('⚠️ API غير مُعد. استخدام البيانات المحلية.');
+        console.warn('API not configured. Using local data.');
         return null;
     }
     
@@ -107,26 +99,23 @@ async function fetchFromAPI(endpoint) {
         });
         
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        
-        const data = await response.json();
-        if (CONFIG.settings.devMode) console.log(`✅ تم جلب البيانات من: ${endpoint}`, data);
-        return data;
+        return await response.json();
         
     } catch (error) {
-        console.error(`❌ خطأ في جلب البيانات من ${endpoint}:`, error);
+        console.error(`Error fetching from ${endpoint}:`, error);
         return null;
     }
 }
 
 /**
- * إرسال بيانات إلى API
- * @param {string} endpoint - نقطة النهاية
- * @param {object} data - البيانات للإرسال
- * @returns {Promise<any>} الاستجابة
+ * Post data to API
+ * @param {string} endpoint
+ * @param {object} data
+ * @returns {Promise<any>}
  */
 async function postToAPI(endpoint, data) {
     if (!CONFIG.api.baseUrl) {
-        console.warn('⚠️ API غير مُعد. البيانات:', data);
+        console.warn('API not configured.');
         return { success: false, message: 'API not configured' };
     }
     
@@ -137,84 +126,49 @@ async function postToAPI(endpoint, data) {
             body: JSON.stringify(data)
         });
         
-        const result = await response.json();
-        if (CONFIG.settings.devMode) console.log(`✅ تم إرسال البيانات إلى: ${endpoint}`, result);
-        return result;
+        return await response.json();
         
     } catch (error) {
-        console.error(`❌ خطأ في إرسال البيانات إلى ${endpoint}:`, error);
+        console.error(`Error posting to ${endpoint}:`, error);
         return { success: false, error: error.message };
     }
 }
 
-// ========================================
-// 📘 دليل الاستخدام السريع
-// ========================================
+
+// ==========================================
+// DATABASE CONNECTION EXAMPLES
+// ==========================================
 
 /*
-🔹 الخيار 1: استخدام API مخصص
-================================
-1. ضع رابط API في CONFIG.api.baseUrl
-2. تأكد من أن الـ endpoints صحيحة
-3. في ملف app.js، استبدل:
-   - PROJECTS → await fetchFromAPI(CONFIG.api.endpoints.projects)
-   - SERVICES → await fetchFromAPI(CONFIG.api.endpoints.services)
-   - إلخ...
+OPTION 1: REST API
+==================
+CONFIG.api.baseUrl = 'https://your-api.com';
 
-مثال:
-------
-// في app.js
 async function loadProjects() {
-    const apiData = await fetchFromAPI(CONFIG.api.endpoints.projects);
-    if (apiData) {
-        PROJECTS = apiData;
-    }
+    const data = await fetchFromAPI(CONFIG.api.endpoints.projects);
+    if (data) PROJECTS = data;
     renderProjects();
 }
 
 
-🔹 الخيار 2: استخدام Firebase
-================================
-1. أنشئ مشروع في Firebase Console
-2. انسخ config من Firebase إلى CONFIG.firebase.config
-3. غيّر CONFIG.firebase.enabled = true
-4. أضف Firebase SDK في index.html:
-   <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
-   <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
-
-5. استخدم هذا الكود:
-------
-// تهيئة Firebase
+OPTION 2: Firebase
+==================
 firebase.initializeApp(CONFIG.firebase.config);
 const db = firebase.firestore();
 
-// جلب المشاريع
 async function loadProjectsFromFirebase() {
-    const snapshot = await db.collection(CONFIG.firebase.collections.projects).get();
+    const snapshot = await db.collection('projects').get();
     PROJECTS = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     renderProjects();
 }
 
 
-🔹 الخيار 3: استخدام Supabase
-================================
-1. أنشئ مشروع في Supabase
-2. انسخ URL و anon key إلى CONFIG.supabase
-3. غيّر CONFIG.supabase.enabled = true
-4. أضف Supabase SDK في index.html:
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-5. استخدم هذا الكود:
-------
-// تهيئة Supabase
+OPTION 3: Supabase
+==================
 const supabase = window.supabase.createClient(CONFIG.supabase.url, CONFIG.supabase.anonKey);
 
-// جلب المشاريع
 async function loadProjectsFromSupabase() {
-    const { data, error } = await supabase
-        .from(CONFIG.supabase.tables.projects)
-        .select('*');
-    
+    const { data, error } = await supabase.from('projects').select('*');
     if (!error) {
         PROJECTS = data;
         renderProjects();
@@ -222,21 +176,15 @@ async function loadProjectsFromSupabase() {
 }
 
 
-🔹 الخيار 4: استخدام PHP + MySQL
-================================
-1. أنشئ ملفات PHP في السيرفر
-2. ضع رابط API في CONFIG.api.baseUrl
-
-مثال ملف PHP (get-projects.php):
-------
+OPTION 4: PHP + MySQL
+=====================
+// PHP file (get-projects.php):
 <?php
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
-$conn = new mysqli("localhost", "username", "password", "sumo_db");
-$conn->set_charset("utf8mb4");
-
-$result = $conn->query("SELECT * FROM projects ORDER BY id");
+$conn = new mysqli("localhost", "user", "pass", "database");
+$result = $conn->query("SELECT * FROM projects");
 $projects = [];
 
 while ($row = $result->fetch_assoc()) {
@@ -244,13 +192,18 @@ while ($row = $result->fetch_assoc()) {
 }
 
 echo json_encode($projects, JSON_UNESCAPED_UNICODE);
-$conn->close();
 ?>
 
+// JavaScript:
+async function loadProjects() {
+    const response = await fetch('https://your-site.com/get-projects.php');
+    PROJECTS = await response.json();
+    renderProjects();
+}
 */
 
-// تصدير للاستخدام
+
+// Export
 window.CONFIG = CONFIG;
 window.fetchFromAPI = fetchFromAPI;
 window.postToAPI = postToAPI;
-
