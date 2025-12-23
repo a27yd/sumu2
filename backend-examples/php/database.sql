@@ -123,3 +123,5 @@ INSERT INTO stats (number_ar, number_en, label_ar, label_en) VALUES
 ('١٠٠+', '100+', 'عميل راضي', 'Happy Clients'),
 ('٢٠٠+', '200+', 'موظف متخصص', 'Employees');
 
+
+
